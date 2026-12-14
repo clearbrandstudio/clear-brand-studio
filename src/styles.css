@@ -486,6 +486,22 @@ main, .nav, .footer { position: relative; z-index: 2; }
   .step__idx { margin-bottom: 16px; }
 }
 
+/* ── Jo-Ed interactive 3D section ─────────────────── */
+.joed-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.joed-copy .lead { margin-top: 22px; max-width: 46ch; color: var(--muted); font-size: 17.5px; }
+.joed-stage { position: relative; width: 100%; max-width: 440px; aspect-ratio: 4 / 5; justify-self: center; }
+/* pin canvas display size to the container — buffer attrs scale with devicePixelRatio,
+   CSS must not (otherwise a dpr change stretches the grid item via min-height:auto).
+   absolute+inset:0 gives definite sizing even when parent height comes from aspect-ratio */
+.joed-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.joed-stage::before { content: ""; position: absolute; inset: 6% 4%; background: radial-gradient(ellipse at 50% 40%, var(--accent-dim), transparent 66%); pointer-events: none; }
+.joed-canvas { position: relative; z-index: 1; display: block; width: 100%; height: 100%; cursor: pointer; touch-action: manipulation; }
+.joed-stage.is-failed::after { content: "3D unavailable on this device — Jo-Ed says hi anyway."; position: absolute; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; font-family: var(--font-mono); font-size: 12.5px; color: var(--faint); }
+@media (max-width: 900px) {
+  .joed-grid { grid-template-columns: 1fr; gap: 36px; }
+  .joed-stage { order: -1; max-width: 340px; }
+}
+
 /* ── reduced motion ───────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   #grain { animation: none; }

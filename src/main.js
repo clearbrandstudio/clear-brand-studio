@@ -156,7 +156,21 @@ window.addEventListener('load', () => {
   gsap.fromTo('.nav', { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', delay: 0.5 });
 });
 
+/* ── Jo-Ed avatar (lazy 3D — module loads on first scroll into view) ── */
+let joedAvatar = null;
+const joedStage = document.getElementById('joed-stage');
+if (joedStage) {
+  const joedIO = new IntersectionObserver((entries) => {
+    if (!entries.some((en) => en.isIntersecting)) return;
+    joedIO.disconnect();
+    import('./three/avatar.js')
+      .then(({ createAvatarScene }) => { joedAvatar = createAvatarScene(joedStage); })
+      .catch((err) => { console.warn('[cbs] Jo-Ed 3D failed:', err); joedStage.classList.add('is-failed'); });
+  }, { rootMargin: '240px' });
+  joedIO.observe(joedStage);
+}
+
 /* ── teardown hygiene (SPA-friendliness / dev HMR) ── */
 if (import.meta.hot) {
-  import.meta.hot.dispose(() => { scene3d?.dispose(); lenis?.destroy(); });
+  import.meta.hot.dispose(() => { scene3d?.dispose(); lenis?.destroy(); joedAvatar?.dispose(); });
 }
