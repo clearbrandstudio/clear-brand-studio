@@ -88,7 +88,11 @@ const stageCards = document.querySelectorAll('.stage');
 function setStage(idx) {
   scene3d?.highlightStage(idx);
   if (idx >= 0) scene3d?.pulse();
-  stageCards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
+  stageCards.forEach((c, i) => {
+    const on = i === idx;
+    c.classList.toggle('is-active', on);
+    c.setAttribute('aria-pressed', String(on));
+  });
 }
 stageCards.forEach((card, i) => {
   card.addEventListener('pointerenter', () => setStage(i));
