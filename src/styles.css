@@ -167,7 +167,8 @@ main, .nav, .footer { position: relative; z-index: 2; }
   transform: translateY(-2px);
 }
 
-.btn--ghost:hover { border-color: rgba(236, 234, 228, 0.35); transform: translateY(-2px); }
+.btn--ghost { --btn-bg: transparent; border-color: rgba(236, 234, 228, 0.3); color: var(--ink); }
+.btn--ghost:hover { border-color: rgba(236, 234, 228, 0.55); transform: translateY(-2px); }
 
 /* ── nav ──────────────────────────────────────── */
 .nav {
@@ -214,7 +215,7 @@ main, .nav, .footer { position: relative; z-index: 2; }
   /* brighter than --muted: this paragraph carries the whole pitch */
   color: #a9aeb7;
   font-size: clamp(16px, 1.5vw, 18px);
-  max-width: 54ch;
+  max-width: 46ch;
   margin-bottom: 28px;
 }
 .hero__cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 44px; }
